@@ -2,9 +2,11 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    --color-primary: #00d4aa;
+    --color-primary-content: #0a0a0a;
+    --color-complementary: #0f1923;
+    --color-accent: #1a2d3d;
+    --color-highlight: #00e5bb;
     --background-image-noise: linear-gradient(
             to bottom,
             color-mix(in oklab, var(--color-gray-950) 0%, transparent),
@@ -22,6 +24,10 @@
         @apply text-2xl font-bold sm:text-3xl;
     }
 
+    h3 {
+        @apply text-xl font-semibold sm:text-2xl;
+    }
+
     a:not(.btn) {
         @apply underline transition hover:opacity-80;
     }
@@ -37,32 +43,13 @@
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
-
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
-        }
-    }
-
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors rounded-full;
+        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.5rem);
         font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
 
         &:hover {
-            @apply bg-primary/85;
+            @apply bg-highlight;
         }
 
         &:disabled {
@@ -72,7 +59,23 @@
 
     .btn-lg {
         --btn-font-size: 1.125rem;
-        --btn-px: 1.5rem;
+        --btn-px: 2rem;
         --btn-py: 1.125rem;
+    }
+
+    .btn-outline {
+        @apply bg-transparent border-2 border-primary text-primary;
+
+        &:hover {
+            @apply bg-primary text-primary-content;
+        }
+    }
+
+    .card {
+        @apply bg-accent/50 backdrop-blur-sm rounded-2xl border border-white/10 p-6 sm:p-8;
+    }
+
+    .section {
+        @apply py-16 sm:py-24;
     }
 }

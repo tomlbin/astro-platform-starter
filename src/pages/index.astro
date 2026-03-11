@@ -1,19 +1,156 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="TrottiPortfolio - Trottinettes Électriques">
+    <Header />
+    <main class="grow">
+
+        <!-- Hero: Photo + Présentation -->
+        <section class="section pt-8 sm:pt-12">
+            <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                <div class="relative flex-shrink-0">
+                    <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-br from-primary/30 to-accent overflow-hidden border-4 border-primary/40 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-primary/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                        </svg>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 bg-primary text-primary-content rounded-full p-3">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="text-center md:text-left">
+                    <p class="text-primary font-semibold mb-2 text-lg">Bienvenue sur mon portfolio</p>
+                    <h1 class="mb-6">Passionné de <span class="text-primary">trottinettes électriques</span></h1>
+                    <p class="text-lg text-gray-300 max-w-xl leading-relaxed">
+                        Passionné par l'univers de la mobilité électrique, je partage ici mes découvertes,
+                        mes tests et mes bons plans autour des trottinettes électriques.
+                        Que vous soyez débutant ou rider confirmé, retrouvez ici toutes les infos
+                        pour rouler malin et profiter des meilleures offres du marché.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+                        <a href="#reseaux" class="btn btn-lg">Mes Réseaux</a>
+                        <a href="#code-promo" class="btn btn-lg btn-outline">Codes Promo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Section -->
+        <section class="section flex flex-col items-center text-center">
+            <div class="card max-w-md w-full flex flex-col items-center py-12">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl bg-gradient-to-br from-primary/20 to-accent border-2 border-primary/30 flex items-center justify-center mb-6">
+                    <svg class="w-20 h-20 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-400">Votre logo ici</p>
+                <p class="text-xs text-gray-500 mt-2">Remplacez cette section par votre propre logo</p>
+            </div>
+        </section>
+
+        <!-- Réseaux -->
+        <section id="reseaux" class="section">
+            <div class="text-center mb-12">
+                <h2 class="mb-4">Mes <span class="text-primary">Réseaux</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Retrouvez-moi sur les réseaux sociaux pour du contenu exclusif sur les trottinettes électriques.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Instagram -->
+                <div class="card flex flex-col items-center text-center hover:border-primary/30 transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+                    <p class="text-gray-400 text-sm mb-4">Photos, stories et reels de mes rides quotidiennes.</p>
+                    <a href="#" class="btn text-sm">Suivre</a>
+                </div>
+
+                <!-- TikTok -->
+                <div class="card flex flex-col items-center text-center hover:border-primary/30 transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13.2a8.16 8.16 0 004.77 1.52h.81V11.3a4.85 4.85 0 01-1.81.35 4.86 4.86 0 01-3.19-1.2V2h3.45a4.83 4.83 0 003.77 4.25v3.45h-.22z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+                    <p class="text-gray-400 text-sm mb-4">Vidéos courtes, tests de vitesse et comparatifs fun.</p>
+                    <a href="#" class="btn text-sm">Suivre</a>
+                </div>
+
+                <!-- YouTube -->
+                <div class="card flex flex-col items-center text-center hover:border-primary/30 transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">YouTube</h3>
+                    <p class="text-gray-400 text-sm mb-4">Reviews complètes, tutoriels et vlogs de balades urbaines.</p>
+                    <a href="#" class="btn text-sm">S'abonner</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Promo -->
+        <section id="code-promo" class="section">
+            <div class="text-center mb-12">
+                <h2 class="mb-4">Codes <span class="text-primary">Promo</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Profitez de réductions exclusives sur les meilleures trottinettes et accessoires grâce à mes partenariats.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Promo 1 -->
+                <div class="card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-primary text-primary-content text-xs font-bold px-3 py-1 rounded-bl-lg">-10%</div>
+                    <h3 class="text-lg font-semibold mb-2">Trottinettes Électriques</h3>
+                    <p class="text-gray-400 text-sm mb-4">10% de réduction sur une sélection de trottinettes électriques chez nos partenaires.</p>
+                    <div class="bg-gray-900/50 rounded-lg px-4 py-3 flex items-center justify-between">
+                        <code class="text-primary font-mono text-lg">TROTTI10</code>
+                        <span class="text-xs text-gray-500">Copier le code</span>
+                    </div>
+                </div>
+
+                <!-- Promo 2 -->
+                <div class="card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-primary text-primary-content text-xs font-bold px-3 py-1 rounded-bl-lg">-15%</div>
+                    <h3 class="text-lg font-semibold mb-2">Accessoires & Équipements</h3>
+                    <p class="text-gray-400 text-sm mb-4">15% de réduction sur les casques, gants et protections pour rouler en toute sécurité.</p>
+                    <div class="bg-gray-900/50 rounded-lg px-4 py-3 flex items-center justify-between">
+                        <code class="text-primary font-mono text-lg">EQUIP15</code>
+                        <span class="text-xs text-gray-500">Copier le code</span>
+                    </div>
+                </div>
+
+                <!-- Promo 3 -->
+                <div class="card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-primary text-primary-content text-xs font-bold px-3 py-1 rounded-bl-lg">-20%</div>
+                    <h3 class="text-lg font-semibold mb-2">Pièces Détachées</h3>
+                    <p class="text-gray-400 text-sm mb-4">20% de réduction sur les pneus, freins et batteries de remplacement.</p>
+                    <div class="bg-gray-900/50 rounded-lg px-4 py-3 flex items-center justify-between">
+                        <code class="text-primary font-mono text-lg">PIECE20</code>
+                        <span class="text-xs text-gray-500">Copier le code</span>
+                    </div>
+                </div>
+
+                <!-- Promo 4 -->
+                <div class="card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-primary text-primary-content text-xs font-bold px-3 py-1 rounded-bl-lg">OFFERT</div>
+                    <h3 class="text-lg font-semibold mb-2">Livraison Gratuite</h3>
+                    <p class="text-gray-400 text-sm mb-4">Livraison offerte sur toute commande de trottinette électrique.</p>
+                    <div class="bg-gray-900/50 rounded-lg px-4 py-3 flex items-center justify-between">
+                        <code class="text-primary font-mono text-lg">FREESHIP</code>
+                        <span class="text-xs text-gray-500">Copier le code</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <Footer />
 </Layout>
